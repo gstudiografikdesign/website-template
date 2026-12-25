@@ -1,0 +1,8 @@
+node_modules
+dist
+tools/**/out
+tools/**/__pycache__
+tests/out
+.env
+.env.*
+!.env.example

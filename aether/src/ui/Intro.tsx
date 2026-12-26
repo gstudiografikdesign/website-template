@@ -23,21 +23,20 @@ function dissolve(canvas: HTMLCanvasElement, logo: DOMRect, done: () => void) {
     pts.push({ x: wx, y: wy, a: Math.atan2(wy - H / 2, (wx - W / 2) * 0.5) + (Math.random() - 0.5) * 1.5, r: 40 + Math.random() ** 2 * Math.max(W, H) * 0.62, d: Math.random() * 0.34 + ((wx - logo.left) / logo.width) * 0.22, b: Math.random() });
   }
   const st = { t: 0 };
-  return gsap.to(st, {
-    t: 1, duration: 2.1, ease: 'none', onComplete: done,
-    onUpdate: () => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      ctx.globalCompositeOperation = 'lighter';
-      for (const p of pts) {
-        const k = Math.min(1, Math.max(0, (st.t - p.d) / 0.44)), e = k * k * (3 - 2 * k);
-        const a = (1 - k) * (0.6 + 0.4 * p.b);
-        if (a <= 0.01) continue;
-        const swirl = p.a + e * 0.7, z = 1.25 + e * p.b * 1.5;
-        ctx.fillStyle = p.b > 0.8 ? `rgba(216,243,255,${a})` : `rgba(191,195,199,${a})`;
-        ctx.fillRect(p.x + Math.cos(swirl) * p.r * e, p.y + Math.sin(swirl) * p.r * e * 0.8, z, z);
-      }
-    },
-  });
+  const draw = () => {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = 'lighter';
+    for (const p of pts) {
+      const k = Math.min(1, Math.max(0, (st.t - p.d) / 0.44)), e = k * k * (3 - 2 * k);
+      const a = (1 - k) * (0.6 + 0.4 * p.b);
+      if (a <= 0.01) continue;
+      const swirl = p.a + e * 0.7, z = 1.25 + e * p.b * 1.5;
+      ctx.fillStyle = p.b > 0.8 ? `rgba(216,243,255,${a})` : `rgba(191,195,199,${a})`;
+      ctx.fillRect(p.x + Math.cos(swirl) * p.r * e, p.y + Math.sin(swirl) * p.r * e * 0.8, z, z);
+    }
+  };
+  draw(); // the particles must stand in the very frame the logo leaves
+  return gsap.to(st, { t: 1, duration: 2.1, ease: 'none', onComplete: done, onUpdate: draw });
 }
 
 export function Intro({ reduced }: { reduced: boolean }) {

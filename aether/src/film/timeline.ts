@@ -29,7 +29,8 @@ const TRACKS: Partial<Record<keyof Film, Key[]>> = {
   // ── chapter one: the fragment ──
   fragSpin: [[0, 0], [0.085, 0.9, 'none'], [0.125, 1.35, 'sine.out']],
   fragD: [[0.05, 60], [0.112, 64.62, 'power3.in']],
-  fragDissolve: [[0.104, 0], [0.128, 1, 'sine.in']],
+  // fully open before the camera reaches the surface near 0.111, otherwise the passage reads as a cut
+  fragDissolve: [[0.093, 0], [0.113, 1, 'sine.in']],
   fragOn: [[0.129, 1], [0.1295, 0, 'none']],
 
   // ── chapter two: the vortex ──

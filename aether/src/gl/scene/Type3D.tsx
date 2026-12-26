@@ -108,8 +108,9 @@ export function Type3D({ lines, portrait, tin, tout, width, y = [0, 0], depth, w
 
   useFrame(({ camera, size: s }) => {
     const cam = camera as PerspectiveCamera;
-    const i = intro ? Math.max(film[tin], clamp((live.intro - 0.35) / 0.65)) : film[tin], o = film[tout];
-    mesh.visible = i > 0 && o < 1 && live.configure < 0.5;
+    const i = intro ? Math.max(film[tin], clamp((live.intro - 0.35) / 0.65)) : film[tin];
+    const o = Math.max(film[tout], Math.min(1, live.configure * 1.6)); // leaves through the same mask when the configurator opens
+    mesh.visible = i > 0 && o < 1;
     if (!mesh.visible) return;
     own.uIn.value = i; own.uOut.value = o;
     const aspect = s.width / s.height, w = aspect < 0.9 ? 1 : 0;

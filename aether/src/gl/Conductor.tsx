@@ -69,11 +69,17 @@ export function Conductor({ environments, reduced }: { environments: Texture[]; 
       const qo = new Quaternion().setFromRotationMatrix(M);
       A.lerp(B, k); Q.slerp(qo, k); fov = lerp(fov, of, k);
       if (inside > 0.0001) {
-        const i = smooth(0, 1, inside);
+        const i = inside; // already eased by the tween
         B.set(-0.33, 0.865, -0.13);
-        Y2.set(Math.cos(live.inYaw) * Math.cos(live.inPitch), Math.sin(live.inPitch), Math.sin(live.inYaw) * Math.cos(live.inPitch)).add(B);
-        M.lookAt(B, Y2, UP); qo.setFromRotationMatrix(M);
-        A.lerp(B, i); Q.slerp(qo, i); fov = lerp(fov, aspect < 0.9 ? 68 : 52, i);
+        // rise over the body and drop in through the glass roof, a straight line would cut through the door
+        A.x = lerp(A.x, B.x, i); A.z = lerp(A.z, B.z, i);
+        A.y = lerp(A.y, B.y, i ** 3) + Math.sin(Math.PI * i) * 0.95;
+        // yaw and pitch travel separately: the car stays in view while rising, the turn never flips its direction
+        const s = smooth(0.3, 1, i), from = live.yaw + Math.PI, turn = live.inYaw - from;
+        const yaw = from + (turn - Math.round(turn / (Math.PI * 2)) * Math.PI * 2) * s;
+        const down = Math.max(-0.95, Math.atan2(low - A.y, Math.max(0.4, Math.hypot(A.x, A.z)))), tilt = lerp(down, live.inPitch, smooth(0.62, 1, i));
+        Y2.set(Math.cos(yaw) * Math.cos(tilt), Math.sin(tilt), Math.sin(yaw) * Math.cos(tilt)).add(A);
+        M.lookAt(A, Y2, UP); Q.slerp(qo.setFromRotationMatrix(M), smooth(0, 0.12, i)); fov = lerp(fov, aspect < 0.9 ? 68 : 52, i);
       }
       focus = lerp(focus, A.length(), k);
     }

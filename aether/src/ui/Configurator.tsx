@@ -17,7 +17,7 @@ function setView(view: 'exterior' | 'interior') {
   if (getState().view === view) return;
   setState({ view });
   live.tInYaw = 0; live.tInPitch = -0.08;
-  gsap.to(live, { interior: view === 'interior' ? 1 : 0, duration: 1.7, ease: 'power3.inOut' });
+  gsap.to(live, { interior: view === 'interior' ? 1 : 0, duration: 2.8, ease: 'sine.inOut' });
 }
 function reset() {
   setView('exterior');

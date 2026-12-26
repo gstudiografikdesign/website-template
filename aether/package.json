@@ -8,6 +8,7 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
+    "preview:html": "node tools/build-preview.mjs",
     "test": "node --test tests/invitation.test.mjs",
     "stills": "node tests/stills.cjs",
     "perf": "node tests/perf.cjs",

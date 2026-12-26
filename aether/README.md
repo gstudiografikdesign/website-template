@@ -14,6 +14,8 @@ npm run build
 npm run preview
 ```
 
+For reviews, `npm run preview:html` writes `aether-preview.html`: one file with everything inside that opens with a double click. It is about 12 MB and carries no security headers, so launch with `dist/`.
+
 `dist/` is static and can be served from any host or subfolder. `public/_headers` holds the security headers for Netlify and Cloudflare Pages; copy them into the configuration of other hosts.
 
 | Query | Effect |
